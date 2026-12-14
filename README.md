@@ -1,1 +1,0 @@
-# weather-study-planner
