@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 02 — Interactive Weather & Study Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Interactive Weather &amp; Study Planner</h1>
+    <p class="subtitle">Week 02 Practical Assignment — ES6+ &amp; Async Fixtures</p>
+  </header>
+
+  <main class="container">
+    <!-- WEATHER MODULE -->
+    <section class="card" aria-labelledby="weather-heading">
+      <div class="card-header">
+        <h2 id="weather-heading">Study Environment Weather</h2>
+        <div class="controls-row">
+          <label for="city-select" class="sr-only">Select City / Fixture</label>
+          <select id="city-select">
+            <option value="fixture:hyderabad">Hyderabad (Fixture 1)</option>
+            <option value="fixture:bengaluru">Bengaluru (Fixture 2)</option>
+            <option value="fixture:malformed">Test: Malformed JSON Fixture</option>
+            <option value="fixture:missing">Test: Missing Fixture File</option>
+            <option value="live:hyderabad">Live Public API: Hyderabad (No Key)</option>
+          </select>
+          <button id="retry-weather-btn" type="button" class="btn secondary">Retry</button>
+        </div>
+      </div>
+
+      <div id="weather-status" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+      <div id="weather-display" class="weather-grid">
+        <div class="weather-main">
+          <span id="weather-city" class="city-name">—</span>
+          <span id="weather-temp" class="temp-value">—°C</span>
+        </div>
+        <div class="weather-meta">
+          <p><strong>Condition:</strong> <span id="weather-condition">—</span></p>
+          <p><strong>Humidity:</strong> <span id="weather-humidity">—</span></p>
+          <p><strong>Study Tip:</strong> <span id="weather-advice">—</span></p>
+          <p class="source-badge">Source: <span id="weather-source">—</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASK PLANNER MODULE -->
+    <section class="card" aria-labelledby="tasks-heading">
+      <div class="card-header">
+        <h2 id="tasks-heading">Study Tasks</h2>
+        <div class="filter-group" role="group" aria-label="Task Status Filter">
+          <button type="button" class="filter-btn active" data-filter="all">All (<span id="count-all">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="open">Open (<span id="count-open">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="completed">Completed (<span id="count-completed">0</span>)</button>
+        </div>
+      </div>
+
+      <form id="task-form" class="task-form" novalidate>
+        <input
+          type="text"
+          id="task-input"
+          placeholder="Add a study task (e.g., Review ES6 Promises)..."
+          aria-label="New task title"
+        />
+        <button type="submit" class="btn primary">Add Task</button>
+      </form>
+
+      <div id="task-feedback" class="feedback-msg hidden" role="alert"></div>
+
+      <ul id="task-list" class="task-list"></ul>
+
+      <!-- Edge-Case Verification Bar -->
+      <div class="qa-bar">
+        <span>Storage Edge-Case Check:</span>
+        <button type="button" id="corrupt-storage-btn" class="btn small outline">
+          Simulate Corrupt localStorage
+        </button>
+        <button type="button" id="reset-tasks-btn" class="btn small outline">
+          Reset Default Tasks
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
